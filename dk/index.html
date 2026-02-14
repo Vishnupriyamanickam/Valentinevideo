@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine?</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <div id="root">
+      <div class="card" id="mainCard">
+        <h1 class="title">
+          Will you be my <span class="highlight">Valentine?</span>
+        </h1>
+        <p class="subtext">
+          Choose wisely... the "No" button is playing hard to get!
+        </p>
+        <div class="btn-group">
+          <button class="btn yes-btn" id="yesBtn">YES</button>
+          <button class="btn no-btn" id="noBtn">NO</button>
+        </div>
+      </div>
+
+      <div class="card success-card hidden" id="successCard">
+        
+        </p>
+        <h1 class="success-title">Yaahh! Can you be my forever valentine! ❤️</h1>
+        <img src="cute-gif-1.gif" class="success-img" />
+        
+      <div id="typeSection">
+        <p style="color: #d1105a; font-weight: bold; margin-bottom: 10px;">Type 'yes' to unlock your surprise:</p>
+        <input type="text" id="userInput" placeholder="Type here..." style="padding: 10px; border: 2px solid #ff4d6d; border-radius: 10px; text-align: center; outline: none;">
+        <button id="submitBtn" class="btn yes-btn" style="padding: 8px 20px; font-size: 1rem; margin-top: 10px;">Submit</button>
+      </div>
+      </div>
+        <div class="card hidden fade-in"  id="videoLinkContainer" style="max-width: 400px; margin: auto;">
+        <p style="color: #c0d219; font-weight: bold; margin: 20px 0;">Your Surprise Video!😂❤️</p>
+      <div style="display: flex; justify-content: center;">
+  <video id="surpriseVideo" width="50%" controls style="border-radius: 15px; border: 3px solid #f18fdd;">
+    <source src="yesedit.mp4 "  type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+ <a href="guindex.html"> <button class="clickhere">💌​</button></a>
+      <div class="card hidden" id="giftCardPage" style="text-align: center; padding: 30px;">
+    <h1 style="font-family: serif; font-size: 2rem; margin-bottom: 25px;">💝 Your Valentine Gifts 💝</h1>
+      </div>
+      </div>
+    </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

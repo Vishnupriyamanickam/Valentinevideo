@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <audio id="bgMusic" loop>
+      <source src="ivanyarosong.mpeg" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+
+    <script>
+      function celebrate() {
+        // 1. Start the music
+        const music = document.getElementById("bgMusic");
+        music.play().catch((error) => {
+          console.log(
+            "Autoplay was prevented. Music will play after interaction.",
+          );
+        });
+
+        // 2. Show the alert
+        alert("❤️ Access Granted to Forever! ❤️");
+
+        // 3. Change background color
+        document.body.style.backgroundColor = "#ff69b4";
+
+        // 4. Reset background color slowly
+        setTimeout(() => {
+          document.body.style.transition = "background 3s";
+          document.body.style.backgroundColor = "#ffe4e1";
+        }, 500);
+      }
+    </script>
+  </body>
+</html>

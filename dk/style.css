@@ -1,0 +1,274 @@
+:root {
+  --primary-color: #e84393;
+  --bg-pink: #ffe2e2;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #ffe2e2 0%, #ffc7c7 100%);
+  font-family: "Outfit", sans-serif;
+  overflow: hidden;
+}
+
+#root {
+  z-index: 10;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  padding: 3rem;
+  text-align: center;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  max-width: 450px;
+  width: 90%;
+  transition: all 0.3s ease;
+}
+
+.header-image img {
+  width: 150px;
+  margin-bottom: 20px;
+}
+
+.title {
+  font-size: 2.5rem;
+  color: #2d3436;
+  margin-bottom: 10px;
+}
+.highlight {
+  color: var(--primary-color);
+}
+.subtext {
+  color: #636e72;
+  margin-bottom: 30px;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  position: relative;
+  min-height: 30px;
+  width: 100%;
+}
+
+.btn {
+  width: 130px;
+  height: 50px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.1rem;
+  transition: transform 0.2s ease;
+}
+
+.yes-btn {
+  background: var(--primary-color);
+  color: white;
+  box-shadow: 0 5px 15px rgba(232, 67, 147, 0.4);
+}
+
+.no-btn {
+  background: #dfe6e9;
+  color: #636e72;
+  position: relative; /* Needed for movement */
+  left: 240px; /* Starting position */
+  z-index: 10;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Floating Hearts */
+.hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+.card {
+  /* ... your existing card styles (background, border, etc.) ... */
+
+  /* 1. popup: Entrance animation (1 second) */
+  /* 2. floating: Infinite hover effect (starts after popup finishes) */
+  animation:
+    popup 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+    floating 3s ease-in-out infinite 1s;
+
+  opacity: 0;
+  transform-origin: center;
+}
+.video-card {
+  text-align: center;
+  animation: fadeIn 0.5s ease-in;
+}
+.fade-in {
+  animation: fadeIn 0.8s ease-forward;
+}
+#surpriseVideo {
+  max-width: 280px; /* This keeps it in a nice phone-sized rectangle */
+  margin: 0 auto;
+  border: 4px solid #ff4d6d;
+}
+.gift-container {
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.gift-container:hover {
+  transform: translateY(-10px) scale(1.05);
+  box-shadow: 0 10px 20px rgba(255, 77, 109, 0.2);
+  background-color: #fff0f3 !important;
+}
+/* Entrance Animation: Zoom + Rotate */
+@keyframes popup {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-15deg);
+  }
+  70% {
+    transform: scale(1.1) rotate(2deg); /* Slight overshoot for "pop" effect */
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Continuous Animation: Hovering in place */
+@keyframes floating {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px); /* Moves up and down */
+  }
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.gift-container {
+  flex: 1 1 140px; /* Allows boxes to shrink or grow but stay around 140px */
+  max-width: 150px;
+  transition:
+    transform 0.3s ease,
+    background 0.3s;
+}
+
+.gift-container:active {
+  transform: scale(0.95); /* Makes it feel like a real button press */
+}
+
+#galleryPageCard img {
+  transition: transform 0.3s;
+  cursor: zoom-in;
+}
+
+#galleryPageCard img:hover {
+  transform: scale(1.05);
+}
+.bubble {
+  position: absolute;
+  bottom: -100px;
+  background: rgba(255, 182, 193, 0.3);
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: rise 10s infinite ease-in;
+  z-index: 0;
+}
+#gift-container {
+  text-align: center;
+  z-index: 10;
+  cursor: pointer;
+  transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#gift-container:hover {
+  transform: scale(1.1);
+}
+
+.gift-box {
+  font-size: 100px;
+  animation: wobble 1.5s infinite;
+}
+#main-content {
+  display: none; /* Hidden until gift is clicked */
+  max-width: 500px;
+  width: 90%;
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1);
+  animation: popIn 0.8s forwards;
+  text-align: center;
+}
+.proposal-btn {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 50px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+}
+.code-snippet {
+  background: #282c34;
+  color: #abb2bf;
+  padding: 15px;
+  border-radius: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  text-align: left;
+  margin: 15px 0;
+}
+
+@keyframes wobble {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-120vh) scale(1.5);
+    opacity: 0;
+  }
+}

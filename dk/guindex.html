@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be valentine</title>
+    <style>
+      body {
+        background-color: rgb(
+          226,
+          161,
+          207
+        ); /* Set to black to match heart video background */
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        overflow: hidden; /* Prevents scrolling */
+      }
+
+      /* THE HEART VIDEO - Top Layer */
+      #bg-video {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: center;
+        z-index: 10; /* Higher than the card */
+        pointer-events: none; /* Allows clicking through to buttons below */
+        opacity: 0.7; /* Makes hearts float subtly over text */
+      }
+
+      /* THE CARD - Bottom Layer */
+      #letterPageCard {
+        background: rgba(
+          255,
+          255,
+          255,
+          0.9
+        ); /* Solid enough to read text clearly */
+        backdrop-filter: blur(10px);
+        padding: 35px;
+        border-radius: 25px;
+        box-shadow: 0 10px 40px rgba(222, 10, 116, 0.5);
+        max-width: 550px;
+        text-align: center;
+        position: relative; /* Base position */
+        z-index: 1; /* Sits behind the floating hearts */
+      }
+
+      .btn-container {
+        margin-top: 20px;
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        position: relative;
+        z-index: 20; /* Ensures buttons are interactive */
+      }
+
+      .nav-btn {
+        padding: 12px 25px;
+        border-radius: 25px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        color: white;
+        transition: 0.3s;
+      }
+
+      .back-btn {
+        background-color: #ff4d6d;
+      }
+      .surprise-btn {
+        background-color: #c9184a;
+      }
+
+      .nav-btn:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <video autoplay muted loop playsinline id="bg-video">
+      <source
+        src="heartvv1.webm"
+        height="50px"
+        height="50px"
+        type="video/webm"
+      />
+    </video>
+
+    <div id="letterPageCard">
+      <h1 style="font-family: serif; color: #200918; margin-bottom: 20px">
+        To dk! ❤️
+      </h1>
+
+      <div class="letter-content">
+        <p style="font-size: 1.1rem; color: #d47e22; font-weight: bold">
+          My Dearest dk,
+        </p>
+        <p style="line-height: 1.6; color: #444">
+          My love ❤️🌹 I still can’t believe you came into my life… you are
+          truly my secret wish 🥹💗🤍 From the day you entered my world,
+          everything feels warmer, happier, and more meaningful. 💫 Your smile
+          makes my worst days better 😊💕 Your voice is my favorite sound 🎶💞
+          Your presence is my peace 🕊️💓 I never believed in “forever” until I
+          met you. Now, forever doesn’t feel long enough if it’s not with you.
+          💍✨ So today, with all the love in my heart, I want to ask you
+          something very special… 🥰💘 Will you be my lifelong Valentine? 💖 I
+          will always be by your side, as your better half, loving you every
+          single day 🤗❤️
+        </p>
+      </div>
+
+      <div class="btn-container">
+        <button
+          class="nav-btn back-btn"
+          onclick="window.location.href = 'index.html'"
+        >
+          Back to Love
+        </button>
+        <a href="surprise.html">
+          <audio id="valentineMusic">
+          <source src="ivanyarosong.mpeg" type="audio/mpeg" />
+          <img src="pic1.jpeg" alt="not found">
+        </audio>
+          >
+            Turn to Yes
+          </button></a
+        >
+        
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Promise of Forever</title>
+    <style>
+      :root {
+        --primary-love: #ff4b2b;
+        --soft-pink: #ffb6c1;
+      }
+
+      body {
+        margin: 0;
+        padding: 40px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+        background: linear-gradient(135deg, #fff5f5 0%, #ffe4e1 100%);
+        min-height: 100vh;
+        overflow-x: hidden;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      /* Floating Hearts Background */
+      .bg-heart {
+        position: fixed;
+        top: -10%;
+        color: rgba(255, 75, 43, 0.1);
+        font-size: 20px;
+        z-index: -1;
+        animation: float 10s linear infinite;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(110vh) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-10vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Animation for the Cards */
+      .card {
+        max-width: 600px;
+        width: 100%;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeInUp 0.8s ease forwards;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      }
+
+      @keyframes fadeInUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .card:nth-child(1) {
+        animation-delay: 0.2s;
+      }
+      .card:nth-child(2) {
+        animation-delay: 0.6s;
+      }
+      .card:nth-child(3) {
+        animation-delay: 1s;
+      }
+
+      /* Button Pulse Animation */
+      .proposal-btn {
+        background-color: #ff69b4;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        border-radius: 50px;
+        cursor: pointer;
+        font-size: 18px;
+        font-weight: bold;
+        transition: transform 0.3s;
+        animation: pulse 2s infinite;
+        box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+      }
+
+      @keyframes pulse {
+        0% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .proposal-btn:hover {
+        background-color: #ff1493;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="card"
+      style="
+        font-family: &quot;Segoe UI&quot;, sans-serif;
+        padding: 25px;
+        border-left: 5px solid #ff4b2b;
+        background: white;
+        border-radius: 0 15px 15px 0;
+      "
+    >
+      <p style="font-size: 1.1em; line-height: 1.6; color: #333">
+        From the moment we met, I knew you weren't just a chapter in my story,
+        but the <strong>co-author</strong> of my entire life. I want to build a
+        world with you where our love is the foundation and our dreams are the
+        blueprints. You are my greatest adventure and my safest harbor.
+      </p>
+      <span style="color: #ff4b2b; font-size: 24px">&#10084;</span>
+      <code
+        style="
+          background: #f0f0f0;
+          padding: 4px 10px;
+          border-radius: 4px;
+          color: #ff4b2b;
+        "
+        >Status: &lt;forever_together&gt;</code
+      >
+    </div>
+
+    <div
+      class="card"
+      style="
+        background-color: #282c34;
+        color: #abb2bf;
+        padding: 25px;
+        border-radius: 12px;
+        font-family: &quot;Courier New&quot;, monospace;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+      "
+    >
+      <p style="line-height: 1.5">
+        <span style="color: #c678dd">const</span>
+        <span style="color: #e06c75">ourFuture</span> = {<br />
+        &nbsp;&nbsp;home:
+        <span style="color: #98c379">"Wherever you are"</span>,<br />
+        &nbsp;&nbsp;commitment:
+        <span style="color: #d19a66">Infinity</span>,<br />
+        &nbsp;&nbsp;message:
+        <span style="color: #98c379"
+          >"I can't imagine a future without you."</span
+        ><br />
+        };
+      </p>
+      <span style="color: #61afef; font-size: 24px">&#10271;</span>
+      <span style="color: #56b6c2">Reaction: Soul.sync(100%);</span>
+    </div>
+
+    <div
+      class="card"
+      style="
+        text-align: center;
+        padding: 40px;
+        border: 3px dashed #ffb6c1;
+        border-radius: 30px;
+        background-color: #fffaf0;
+      "
+    >
+      <h2 style="color: #db7093; margin-top: 0">
+        &#2766; My Whole Heart &#2766;
+      </h2>
+      <p
+        style="
+          font-style: italic;
+          color: #555;
+          font-size: 1.2em;
+          margin-bottom: 25px;
+        "
+      >
+        "Every day with you feels like a gift I never expected but always
+        needed. You make me laugh harder and love more than I ever thought
+        possible."
+      </p>
+      <div style="font-size: 50px; margin-bottom: 20px">&#128141;</div>
+      <button class="proposal-btn" onclick="celebrate()">
+        Accept Proposal? (Yes/Yes)
+      </button>
+    </div>
+
+    <script>
+      // Create floating background hearts
+      function createHearts() {
+        const heartSymbols = ["❤️", "💖", "✨", "🌸", "☁️"];
+        for (let i = 0; i < 25; i++) {
+          const heart = document.createElement("div");
+          heart.className = "bg-heart";
+          heart.innerText =
+            heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+          heart.style.delay = Math.random() * 5 + "s";
+          document.body.appendChild(heart);
+        }
+      }
+
+      function celebrate() {
+        alert("❤️ Access Granted to Forever! ❤️");
+        document.body.style.backgroundColor = "#ff69b4";
+        setTimeout(() => {
+          document.body.style.transition = "background 2s";
+          document.body.style.backgroundColor = "#ffe4e1";
+        }, 500);
+      }
+
+      createHearts();
+    </script>
+  </body>
+</html>

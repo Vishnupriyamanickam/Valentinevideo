@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <div
+      class="card hidden"
+      id="giftCardPage"
+      style="text-align: center; padding: 20px; position: relative"
+    >
+      <h1 style="font-family: serif; color: #d1105a; margin-bottom: 20px">
+        Pick a Gift for dk! 🎁
+      </h1>
+
+      <div class="slider-container">
+        <button class="arrow-btn left" onclick="moveSlider(-1)">
+          &#10094;
+        </button>
+
+        <div class="slider-wrapper">
+          <div class="slider-track" id="sliderTrack">
+            <div class="gift-card-slide" onclick="openGift1()">
+              <p>Gift 1</p>
+             <a href="audioplay.html"> <span>🎁</span>
+              <small>Music</small></a>
+            </div>
+            <div class="gift-card-slide" onclick="openGift2()">
+             <a href="lveletter"><p>Gift 2</p>
+              <span>✉️</span>
+              <small>Letter</small></a>
+            </div>
+            <div class="gift-card-slide" onclick="openGift3()">
+              <p>Gift 3</p>
+              <a href=""></a><span>💝</span>
+              <small>Surprise</small>
+            </div>
+          </div>
+        </div>
+
+        <button class="arrow-btn right" onclick="moveSlider(1)">
+          &#10095;
+        </button>
+      </div>
+
+        Back
+      </button>
+    </div>
+    </body>
+    </html>

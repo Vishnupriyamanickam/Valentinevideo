@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>For You ❤️</title>
+    <style>
+      /* 1. Centering the Card and Background Glow */
+      body {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        background-color: #fff0f3; /* Light Pink */
+        overflow: hidden; /* Keeps hearts from creating scrollbars */
+        /* Background Glow Effect */
+        background: radial-gradient(
+          circle,
+          rgba(255, 240, 243, 1) 0%,
+          rgba(255, 182, 193, 0.4) 100%
+        );
+      }
+
+      /* 2. The Card with Shadow and Glow */
+      .card {
+        background: white;
+        padding: 20px;
+        border-radius: 30px;
+        text-align: center;
+        box-shadow: 0 0 30px rgba(255, 77, 109, 0.3); /* Glow shadow */
+        z-index: 10;
+        border: 4px solid #ffffff;
+        transition: transform 0.3s ease;
+      }
+
+      .card:hover {
+        transform: scale(1.02);
+      }
+
+      .card img {
+        border-radius: 20px;
+        display: block;
+        object-fit: cover;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        color: #ff4d6d;
+        font-family: "Segoe UI", Arial, sans-serif;
+        margin-bottom: 15px;
+      }
+
+      /* 3. Heart Shower Styling */
+      .heart {
+        position: fixed;
+        top: -20px;
+        font-size: 20px;
+        color: #ff4d6d;
+        user-select: none;
+        pointer-events: none;
+        animation: fall linear forwards;
+        z-index: 1;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(110vh) rotate(360deg);
+        }
+      }
+
+      /* 4. Play Button Style */
+      .play-btn {
+        margin-top: 15px;
+        background: #ff4d6d;
+        color: white;
+        border: none;
+        padding: 10px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: bold;
+        box-shadow: 0 4px 10px rgba(255, 77, 109, 0.4);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>For You... ❤️</h2>
+      <img
+        src="pic1.jpeg"
+        width="400"
+        height="400"
+        alt="Valentine Image"
+        onclick="toggleMusic()"
+      />
+
+      <button class="play-btn" id="musicBtn" onclick="toggleMusic()">
+        Play Music ▶
+      </button>
+    </div>
+
+    <audio id="valentineMusic" loop>
+      <source src="ivanyarosong.mpeg" type="audio/mpeg" />
+    </audio>
+
+    <script>
+      const music = document.getElementById("valentineMusic");
+      const btn = document.getElementById("musicBtn");
+
+      // Function to Play/Pause Music
+      function toggleMusic() {
+        if (music.paused) {
+          music
+            .play()
+            .catch((e) => console.log("Audio play blocked until click"));
+          btn.innerHTML = "Pause Music ⏸";
+        } else {
+          music.pause();
+          btn.innerHTML = "Play Music ▶";
+        }
+      }
+
+      // Function to Create Heart Shower
+      function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        // Random position and size
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 10 + 15 + "px";
+
+        // Random fall duration
+        const duration = Math.random() * 3 + 2 + "s";
+        heart.style.animationDuration = duration;
+
+        document.body.appendChild(heart);
+
+        // Remove heart after animation
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+
+      // Start creating hearts
+      setInterval(createHeart, 300);
+    </script>
+  </body>
+</html>
